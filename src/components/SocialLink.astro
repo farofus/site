@@ -1,0 +1,15 @@
+---
+// Link de ícone social da página inicial. O SVG do ícone vai no slot.
+interface Props {
+  label: string
+  href: string
+}
+
+const {label, href} = Astro.props
+---
+
+<li class="inline-block m-1.25">
+  <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer">
+    <slot />
+  </a>
+</li>

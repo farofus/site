@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Build e deploy no Cloudflare Workers (publica em farofus.com)"
+
+set -euo pipefail
+
+pnpm cf deploy

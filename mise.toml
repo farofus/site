@@ -1,0 +1,12 @@
+[env]
+_.path = [
+  '{{ config_root }}/.config/bin',
+  '{{ config_root }}/node_modules/.bin',
+]
+
+[tools]
+node = "26"
+pnpm = "10"
+
+[task_config]
+includes = [".config/mise/tasks"]

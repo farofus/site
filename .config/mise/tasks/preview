@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Build e preview local do Worker de produção em http://localhost:3000"
+
+set -euo pipefail
+
+pnpm astro build
+pnpm astro preview --port 3000

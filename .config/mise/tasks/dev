@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Servidor de desenvolvimento (workerd local) em http://localhost:3000"
+
+set -euo pipefail
+
+pnpm astro dev --port 3000

@@ -1,0 +1,12 @@
+dist/
+node_modules/
+.astro/
+.cloudflare/
+.wrangler/
+.dev.vars
+.env
+mise.local.toml
+.tmp/
+*.log
+.DS_Store
+.claude/projects/

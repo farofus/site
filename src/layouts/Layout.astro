@@ -1,0 +1,50 @@
+---
+import '@fontsource/open-sans/400.css'
+import '@fontsource/open-sans/700.css'
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+  // Páginas de erro não devem ser indexadas.
+  noindex?: boolean
+}
+
+const {title = 'Farofus', description = 'Farofus: we make products and businesses.', noindex = false} = Astro.props
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
+---
+
+<!doctype html>
+<html lang="en" class="text-[18px] leading-[1.45]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Farofus" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="w-full m-0 overflow-x-hidden overflow-y-scroll font-sans text-[rgb(51,51,51)] bg-white antialiased">
+    <main class="flex flex-col min-h-dvh items-center justify-center bg-white text-[rgb(51,51,51)] px-6">
+      <div class="w-full max-w-200">
+        <slot />
+      </div>
+    </main>
+  </body>
+</html>
