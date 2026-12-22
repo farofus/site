@@ -36,7 +36,7 @@ src/
 ├── pages/          # index, 404
 └── styles/         # CSS global (Tailwind + animação do cursor)
 public/             # favicon, robots.txt, _headers (só arquivos estáticos)
-cloudflare.config.ts  # nome do Worker, domínio, observabilidade
+cloudflare.config.ts  # nome do Worker, conta, observabilidade
 .config/mise/tasks  # tasks do mise (file-based)
 ```
 
@@ -49,8 +49,8 @@ CSP de produção só aceita `'self'`: não use script nem estilo inline.
 
 ## Infra
 
-O domínio `farofus.com` é ligado ao Worker pelo próprio deploy (`domains` em `cloudflare.config.ts`). A zona e os demais registros DNS são
-do `farofus/sysadmin`.
+Este repo só publica o Worker `farofus-com`. O que é da zona mora no `farofus/sysadmin` (`tofu/cloudflare-site.tf`): o domínio `farofus.com`
+ligado ao Worker, o `www` que redireciona para o apex e o HTTPS obrigatório. O deploy não mexe em domínio.
 
 ## Comandos
 

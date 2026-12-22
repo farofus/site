@@ -22,6 +22,6 @@ Copie `mise.local.toml.example` para `mise.local.toml`, preencha as credenciais 
 mise run deploy
 ```
 
-O deploy publica o Worker `farofus-com` e liga o domínio `farofus.com` a ele.
+O deploy publica o Worker `farofus-com`. O domínio `farofus.com` é ligado a ele pelo tofu do `farofus/sysadmin`.
 
 Convenções, estrutura e demais comandos: [AGENTS.md](./AGENTS.md).

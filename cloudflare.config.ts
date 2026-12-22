@@ -7,8 +7,9 @@ export default defineConfig({
   worker: {
     name: 'farofus-com',
     compatibilityDate: '2026-12-01',
-    // Domínio aplicado no deploy. Sem `workers.dev`: o site só responde aqui.
-    domains: ['farofus.com'],
+    // O domínio farofus.com é ligado a este Worker pelo tofu do farofus/sysadmin
+    // (cloudflare-site.tf), não pelo deploy. Sem `workers.dev`: o site só
+    // responde no domínio.
     workersDev: false,
     previewUrls: false,
     observability: {enabled: true},
