@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Verifica formatação TypeScript/JS (prettier --check)"
+#MISE description="Check TypeScript/JS formatting (prettier --check)"
 
 set -euo pipefail
 

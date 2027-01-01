@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Análise estática TypeScript (oxlint --fix)"
+#MISE description="TypeScript static analysis (oxlint --fix)"
 
 set -euo pipefail
 

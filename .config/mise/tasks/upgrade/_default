@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Atualiza ferramentas e dependências"
+#MISE description="Upgrade tools and dependencies"
 
 set -euo pipefail
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-#MISE description="Executa verificação completa sem fix (CI)"
+#MISE description="Run the full check without fixing (CI)"
 
 set -euo pipefail
 
-echo "🔍 Executando verificação completa (CI)..."
+echo "🔍 Running the full check (CI)..."
 
 mise run check:format
 mise run check:static
 mise run check:types
 mise run check:audit
 
-echo "✅ Verificação completa!"
+echo "✅ Check finished!"

@@ -1,25 +1,25 @@
 ---
 name: check
-description: Executa verificações de qualidade do código (lint, types, format) sem fazer alterações
+description: Runs the code quality checks (lint, types, format) without changing anything
 allowed-tools: Bash, Read
 ---
 
-# Verificar Qualidade do Código
+# Check code quality
 
-Execute a verificação completa sem fazer alterações:
+Run the full check without changing anything:
 
 ```bash
 mise run check
 ```
 
-Este comando verifica:
+This command checks:
 
-- Formatação (Prettier --check)
-- Análise estática (oxlint --deny-warnings)
-- Tipos (astro check)
+- Formatting (Prettier --check)
+- Static analysis (oxlint --deny-warnings)
+- Types (astro check)
 
-Após executar:
+After running it:
 
-1. Se houver erros, liste-os organizados por tipo
-2. Sugira usar `/fix` para corrigir automaticamente o que for possível
-3. Para erros que precisam de correção manual, explique como resolver
+1. If there are errors, list them grouped by type
+2. Suggest `/fix` to fix automatically whatever can be fixed
+3. For errors that need a manual fix, explain how to solve them

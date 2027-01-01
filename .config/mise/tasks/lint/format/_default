@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Formata código (prettier)"
+#MISE description="Format code (prettier)"
 
 set -euo pipefail
 

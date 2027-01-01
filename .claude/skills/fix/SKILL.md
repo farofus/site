@@ -1,25 +1,25 @@
 ---
 name: fix
-description: Corrige automaticamente problemas de formatação e lint no código
+description: Automatically fixes formatting and lint problems in the code
 allowed-tools: Bash, Read
 ---
 
-# Corrigir Problemas de Código
+# Fix code problems
 
-Execute o lint com auto-fix:
+Run the lint with auto-fix:
 
 ```bash
 mise run lint
 ```
 
-Este comando executa `astro sync` e depois corrige automaticamente:
+This command runs `astro sync` and then automatically fixes:
 
-- Formatação (Prettier)
-- Problemas de lint (oxlint --fix)
-- Verificação de tipos (astro check)
+- Formatting (Prettier)
+- Lint problems (oxlint --fix)
+- Type checking (astro check)
 
-Após executar:
+After running it:
 
-1. Informe quantos arquivos foram modificados
-2. Se restarem erros que precisam de correção manual, liste-os
-3. Sugira executar `/check` para verificar se tudo está ok
+1. Report how many files were changed
+2. If errors that need a manual fix remain, list them
+3. Suggest running `/check` to confirm everything is fine

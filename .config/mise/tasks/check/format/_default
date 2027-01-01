@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Verifica formatação (prettier --check)"
+#MISE description="Check formatting (prettier --check)"
 
 set -euo pipefail
 

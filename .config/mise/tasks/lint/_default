@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-#MISE description="Executa lint completo com fix (format + static + types)"
+#MISE description="Run the full lint with fixes (format + static + types)"
 
 set -euo pipefail
 
-echo "🔧 Executando lint completo..."
+echo "🔧 Running the full lint..."
 
 pnpm astro sync
 
@@ -11,4 +11,4 @@ mise run lint:format
 mise run lint:static
 mise run lint:types
 
-echo "✅ Lint completo!"
+echo "✅ Lint finished!"

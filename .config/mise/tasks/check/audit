@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Verifica vulnerabilidades nas dependências"
+#MISE description="Check the dependencies for vulnerabilities"
 
 set -euo pipefail
 

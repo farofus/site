@@ -2,13 +2,13 @@
 globs: .config/mise/tasks/**
 ---
 
-Tasks do mise são scripts bash file-based em `.config/mise/tasks/`.
+mise tasks are file-based bash scripts in `.config/mise/tasks/`.
 
-Convenções:
+Conventions:
 
-- Sempre inicie com `#!/usr/bin/env bash` e `set -euo pipefail`
-- Use `#MISE description="..."` para a descrição (em português)
-- Subtasks usam subdiretórios (ex: `lint/format/ts`)
-- O arquivo `_default` é o entry point de cada grupo
-- Execute subtasks via `mise run <grupo>:<subtask>`
-- NUNCA adicione scripts no `package.json`
+- Always start with `#!/usr/bin/env bash` and `set -euo pipefail`
+- Use `#MISE description="..."` for the description (in English)
+- Subtasks use subdirectories (e.g. `lint/format/ts`)
+- The `_default` file is the entry point of each group
+- Run subtasks with `mise run <group>:<subtask>`
+- NEVER add scripts to `package.json`

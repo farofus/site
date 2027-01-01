@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-#MISE description="Limpa arquivos gerados (git clean -fdX)"
+#MISE description="Remove generated files (git clean -fdX)"
 
 set -euo pipefail
 
-echo "🧹 Limpando arquivos gerados..."
+echo "🧹 Removing generated files..."
 
 exclusions=()
 
-# Preserva arquivos que tem versão .example ou .sample
+# Keep the files that have an .example or .sample version
 while IFS= read -r file; do
     target="${file%.*}"
     exclusions+=("-e" "!$target")
@@ -16,10 +16,10 @@ done < <(git ls-files | grep -E '\.(example|sample)$')
 git clean -fdX "${exclusions[@]}" .
 
 echo ""
-echo "✅ Limpeza concluída!"
+echo "✅ Clean finished!"
 echo ""
-echo "📌 Arquivos preservados:"
-echo "  • .example e .sample"
+echo "📌 Files kept:"
+echo "  • .example and .sample"
 echo ""
-echo "💡 Para restaurar o ambiente:"
+echo "💡 To restore the environment:"
 echo "   pnpm install"

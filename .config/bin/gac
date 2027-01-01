@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
-# Adiciona e commita arquivos do diretório especificado ou da raiz do projeto
-# Se receber um path como argumento, executa nele; caso contrário, na raiz do repositório
+# Stages and commits the files of the given directory, or of the repository
+# root when no path is passed.
 
 set -euo pipefail
 
-# Descobre a raiz do repositório Git
 repo_root=$(git rev-parse --show-toplevel)
 
-# Se recebeu um path como argumento, usa ele; caso contrário, usa a raiz do repo
 target_dir="${1:-$repo_root}"
 
 cd "$target_dir"

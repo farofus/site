@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Verifica tipos (astro check)"
+#MISE description="Check types (astro check)"
 
 set -euo pipefail
 

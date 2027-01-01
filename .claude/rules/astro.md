@@ -2,12 +2,11 @@
 globs: src/**/*.astro
 ---
 
-Convenções para componentes Astro:
+Conventions for Astro components:
 
-- Layout base: `src/layouts/Layout.astro` (todas as páginas devem usá-lo)
-- Output dinâmico: as páginas são renderizadas no Worker a cada pedido
-- Texto visível do site em inglês
-- Sem script ou estilo inline: a CSP de produção só aceita `'self'`
-- Tailwind CSS 4: use classes utilitárias, evite CSS customizado
-- Open Sans: fonte padrão via `@fontsource/open-sans`
-- Sempre execute `mise run lint` após editar arquivos `.astro`
+- Base layout: `src/layouts/Layout.astro` (every page must use it)
+- Dynamic output: pages are rendered in the Worker on each request
+- No inline scripts or styles: the production CSP only accepts `'self'`
+- Tailwind CSS 4: use utility classes, avoid custom CSS
+- Open Sans: default font through `@fontsource/open-sans`
+- Always run `mise run lint` after editing `.astro` files

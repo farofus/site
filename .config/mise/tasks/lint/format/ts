@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Formata código TypeScript (prettier)"
+#MISE description="Format TypeScript code (prettier)"
 
 set -euo pipefail
 

@@ -1,7 +1,7 @@
-# Configurações locais (sobrescrevem mise.toml)
-# Copie para mise.local.toml e preencha suas credenciais
-# Este arquivo NÃO é commitado (.gitignore)
+# Local settings (override mise.toml)
+# Copy to mise.local.toml and fill in your credentials
+# That file is NOT committed (.gitignore)
 
 [env]
-# Cloudflare — token com permissão de editar Workers na conta da Farofus
+# Cloudflare: a token allowed to edit Workers in the Farofus account
 CLOUDFLARE_API_TOKEN="..."

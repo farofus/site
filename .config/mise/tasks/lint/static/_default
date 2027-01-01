@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Análise estática (oxlint --fix)"
+#MISE description="Static analysis (oxlint --fix)"
 
 set -euo pipefail
 

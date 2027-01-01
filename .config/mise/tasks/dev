@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Servidor de desenvolvimento (workerd local) em http://localhost:3000"
+#MISE description="Development server (local workerd) at http://localhost:3000"
 
 set -euo pipefail
 

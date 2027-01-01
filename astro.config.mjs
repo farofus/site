@@ -5,14 +5,14 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   site: 'https://farofus.com',
-  // Dinâmico: toda página é renderizada no Worker a cada pedido.
+  // Dynamic: every page is rendered in the Worker on each request.
   output: 'server',
   compressHTML: true,
-  // Sem sessão não há KV para provisionar no deploy.
+  // No sessions, so there is no KV to provision on deploy.
   session: false,
-  // O site não transforma imagens: dispensa o binding de Cloudflare Images.
+  // The site does not transform images: no Cloudflare Images binding needed.
   adapter: cloudflare({imageService: 'passthrough'}),
-  // CSS sempre em arquivo: permite `style-src 'self'` na CSP, sem inline.
+  // CSS always in a file: allows `style-src 'self'` in the CSP, nothing inline.
   build: {inlineStylesheets: 'never'},
 
   vite: {

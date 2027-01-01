@@ -1,12 +1,12 @@
 # farofus.com
 
-Site da holding Farofus. Astro renderizado a cada pedido num Cloudflare Worker.
+The Farofus website. Astro, rendered on every request in a Cloudflare Worker.
 
-## Requisitos
+## Requirements
 
-- [mise](https://mise.jdx.dev) (instala Node e pnpm nas versões do projeto)
+- [mise](https://mise.jdx.dev) (installs Node and pnpm at the versions this project uses)
 
-## Começando
+## Getting started
 
 ```bash
 mise install
@@ -16,12 +16,16 @@ mise run dev      # http://localhost:3000
 
 ## Deploy
 
-Copie `mise.local.toml.example` para `mise.local.toml`, preencha as credenciais da Cloudflare e rode:
+Copy `mise.local.toml.example` to `mise.local.toml`, fill in the Cloudflare credentials and run:
 
 ```bash
 mise run deploy
 ```
 
-O deploy publica o Worker `farofus-com`. O domínio `farofus.com` é ligado a ele pelo tofu do `farofus/sysadmin`.
+The deploy publishes the `farofus-com` Worker. The `farofus.com` domain is attached to it by the OpenTofu code in `farofus/sysadmin`.
 
-Convenções, estrutura e demais comandos: [AGENTS.md](./AGENTS.md).
+Conventions, structure and the other commands: [AGENTS.md](./AGENTS.md).
+
+## License
+
+Public domain, under [The Unlicense](./LICENSE).

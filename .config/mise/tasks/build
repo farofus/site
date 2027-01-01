@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Build do site (Worker + assets)"
+#MISE description="Build the site (Worker + assets)"
 
 set -euo pipefail
 

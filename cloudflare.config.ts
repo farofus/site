@@ -1,15 +1,15 @@
 import {defineConfig} from 'cf/config'
 
-// O entrypoint e o binding dos assets são preenchidos pelo adaptador do Astro.
+// The entrypoint and the assets binding are filled in by the Astro adapter.
 export default defineConfig({
-  // Conta Cloudflare da Farofus. ID de conta não é segredo.
+  // The Farofus Cloudflare account. An account ID is not a secret.
   accountId: '5a8345971a98ef08f0560d0fa8176447',
   worker: {
     name: 'farofus-com',
     compatibilityDate: '2026-12-01',
-    // O domínio farofus.com é ligado a este Worker pelo tofu do farofus/sysadmin
-    // (cloudflare-site.tf), não pelo deploy. Sem `workers.dev`: o site só
-    // responde no domínio.
+    // The farofus.com domain is attached to this Worker by the OpenTofu code in
+    // farofus/sysadmin (cloudflare-site.tf), not by the deploy. No `workers.dev`:
+    // the site only answers on the domain.
     workersDev: false,
     previewUrls: false,
     observability: {enabled: true},
