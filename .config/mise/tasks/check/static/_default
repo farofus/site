@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-#MISE description="Static analysis (oxlint)"
+#MISE description="Static analysis (oxlint, shellcheck, actionlint, agent guard-rails)"
 
 set -euo pipefail
 
 mise run check:static:ts
+mise run check:static:sh
+mise run check:static:workflows
+mise run check:static:guardrails

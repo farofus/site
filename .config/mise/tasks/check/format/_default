@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-#MISE description="Check formatting (prettier --check)"
+#MISE description="Check formatting (prettier --check, shfmt -d)"
 
 set -euo pipefail
 
 mise run check:format:ts
+mise run check:format:sh

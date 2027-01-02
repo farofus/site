@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-#MISE description="Upgrade the mise tools"
+#MISE description="Upgrade the mise tools and refresh the multi-platform mise.lock"
 
 set -euo pipefail
 
 mise self-update -y 2>/dev/null || true
 mise upgrade -y
+mise lock

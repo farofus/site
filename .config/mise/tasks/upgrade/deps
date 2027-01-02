@@ -3,6 +3,7 @@
 
 set -euo pipefail
 
-pnpm dlx npm-check-updates@latest --upgrade
+# TypeScript stays on 6: `astro check` does not support TypeScript 7 yet.
+pnpm dlx npm-check-updates@latest --upgrade --reject typescript
 pnpm dedupe
 pnpm install

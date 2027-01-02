@@ -1,5 +1,6 @@
 dist/
 node_modules/
+coverage/
 .astro/
 .cloudflare/
 .wrangler/
@@ -9,4 +10,8 @@ mise.local.toml
 .tmp/
 *.log
 .DS_Store
+
+# Agent local state
 .claude/projects/
+.claude/settings.local.json
+.claude/*.lock

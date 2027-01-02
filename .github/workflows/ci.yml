@@ -5,11 +5,34 @@ on:
   push:
     branches: [main]
 
+# No repository secret is used: the deploy is not part of CI.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
-      - run: pnpm install --frozen-lockfile
-      - run: mise run check
+      - uses: actions/checkout@v5
+        with:
+          # Full history: `mise run check` scans it for secrets (gitleaks).
+          fetch-depth: 0
+      - uses: jdx/mise-action@v3
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check (format, static, types, secrets, audit)
+        run: mise run check
+
+      - name: Test
+        run: mise run test
+
+      - name: Build
+        run: mise run build

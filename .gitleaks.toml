@@ -1,0 +1,12 @@
+title = "farofus.com gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Lockfile hashes and the credentials example (placeholders only)"
+paths = [
+  '''pnpm-lock\.yaml''',
+  '''mise\.lock''',
+  '''mise\.local\.toml\.example''',
+]

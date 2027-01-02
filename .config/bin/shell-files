@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Lists every shell script of the repo (mise tasks, wrappers and agent hooks),
+# one per line. Single source for the shfmt and shellcheck tasks.
+
+set -euo pipefail
+
+cd "${MISE_PROJECT_ROOT:-$(git rev-parse --show-toplevel)}"
+
+shfmt -f .config .claude/hooks .codex/hooks

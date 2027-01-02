@@ -1,7 +1,12 @@
-# Local settings (override mise.toml)
-# Copy to mise.local.toml and fill in your credentials
-# That file is NOT committed (.gitignore)
+# Local settings (override mise.toml). mise.local.toml is NOT committed
+# (.gitignore).
+#
+# The credentials are the PROJECT's own: a Cloudflare token that can only
+# deploy Workers, created by farofus/sysadmin (tofu/projects.tf). Do not fill
+# it in by hand. In farofus/sysadmin, run:
+#
+#   mise run project:env site
 
 [env]
-# Cloudflare: a token allowed to edit Workers in the Farofus account
-CLOUDFLARE_API_TOKEN="..."
+CLOUDFLARE_ACCOUNT_ID = "..."
+CLOUDFLARE_API_TOKEN  = "..."

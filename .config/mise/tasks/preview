@@ -4,4 +4,4 @@
 set -euo pipefail
 
 pnpm astro build
-pnpm astro preview --port 3000
+pnpm astro preview --port "${SITE_PORT:-3000}"

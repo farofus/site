@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Alias para mise run
+# Alias for mise run
 
 set -euo pipefail
 

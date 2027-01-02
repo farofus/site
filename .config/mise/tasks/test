@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Run the tests (vitest); green while the repo has no tests"
+
+set -euo pipefail
+
+pnpm vitest run "$@"

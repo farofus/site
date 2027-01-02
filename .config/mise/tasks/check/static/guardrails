@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#MISE description="Verify that the Codex execpolicy never allows a protected command"
+
+set -euo pipefail
+
+# codex is not a project tool: without it (CI, fresh clone) the check is skipped.
+if ! command -v codex >/dev/null 2>&1; then
+  echo "ℹ️  codex CLI not installed: skipping the execpolicy check"
+  exit 0
+fi
+
+assert_not_allowed() {
+  if codex execpolicy check --rules .codex/rules/default.rules -- "$@" 2>/dev/null | jq -e '.decision == "allow"' >/dev/null; then
+    echo "execpolicy allowed a protected command: $*" >&2
+    return 1
+  fi
+}
+
+assert_not_allowed git push origin main
+assert_not_allowed git push origin main --force
+assert_not_allowed git commit -m test --no-verify
+assert_not_allowed git commit -m test --no-gpg-sign
+assert_not_allowed git reset --hard
+assert_not_allowed git clean -fd
+assert_not_allowed rm -rf .git
+assert_not_allowed docker system prune
+assert_not_allowed mise run deploy
+assert_not_allowed pnpm cf deploy
+assert_not_allowed tofu -chdir=infra apply

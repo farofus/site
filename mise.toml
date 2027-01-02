@@ -4,9 +4,29 @@ _.path = [
   '{{ config_root }}/node_modules/.bin',
 ]
 
+GIT_COMMIT_LANG = "en"
+
+# Local development port (Tilt + astro dev, and the local production preview).
+SITE_PORT = "3000"
+
+# Deploy credentials are NOT set here: see mise.local.toml.example.
+
 [tools]
 node = "26"
 pnpm = "10"
+
+# Local development environment (`mise run dev`)
+'aqua:tilt-dev/tilt' = '0'
+
+# Shell, workflow and secret checks (`mise run check`), and the agent format hook
+jq = '1'
+shellcheck = '0'
+shfmt = '3'
+actionlint = '1'
+gitleaks = '8'
+
+[settings]
+lockfile = true
 
 [task_config]
 includes = [".config/mise/tasks"]

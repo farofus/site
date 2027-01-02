@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+#MISE description="Read-only environment diagnostics: toolchain, agent mirrors, dependencies, git hooks and deploy credentials"
+
+set -euo pipefail
+
+cd "${MISE_PROJECT_ROOT:-$(git rev-parse --show-toplevel)}"
+
+echo "🩺 farofus.com — checking the environment..."
+errors=0
+
+ok() { echo "   ✅ $1"; }
+warn() { echo "   ⚠️  $1"; }
+fail() {
+  echo "   ❌ $1"
+  errors=$((errors + 1))
+}
+
+echo ""
+echo "🧰 Toolchain (mise):"
+for cmd in node pnpm tilt jq shellcheck shfmt actionlint gitleaks; do
+  if command -v "$cmd" >/dev/null 2>&1; then ok "$cmd"; else fail "$cmd missing (run 'mise install')"; fi
+done
+if [[ -f mise.lock ]]; then ok "mise.lock"; else fail "mise.lock missing (run 'mise lock')"; fi
+
+echo ""
+echo "🤖 Agent configuration mirrors:"
+for link in CLAUDE.md .claude/skills; do
+  if [[ -L "$link" && -e "$link" ]]; then ok "$link symlink intact"; else fail "$link symlink broken or missing"; fi
+done
+for cfg in AGENTS.md .claude/settings.json .claude/hooks/format.sh .codex/config.toml .codex/rules/default.rules .antigravity/settings.json; do
+  if [[ -f "$cfg" ]]; then ok "$cfg"; else fail "$cfg missing"; fi
+done
+
+echo ""
+echo "📦 Node dependencies:"
+for bin in astro cf prettier oxlint vitest lefthook; do
+  if [[ -x "node_modules/.bin/$bin" ]]; then ok "$bin"; else fail "$bin missing (run 'mise run prepare')"; fi
+done
+
+echo ""
+echo "🪝 Git hooks and executable tasks:"
+for hook in pre-commit commit-msg; do
+  if grep -q lefthook ".git/hooks/$hook" 2>/dev/null; then
+    ok "lefthook $hook hook installed"
+  else
+    warn "lefthook $hook hook missing (run 'mise run prepare')"
+  fi
+done
+not_exec=$(find .config/mise/tasks .config/bin .claude/hooks .codex/hooks -type f ! -perm -u+x)
+if [[ -z "$not_exec" ]]; then
+  ok "all tasks, wrappers and hooks are executable"
+else
+  fail "missing +x (run 'mise run prepare'): ${not_exec//$'\n'/, }"
+fi
+
+echo ""
+echo "☁️  Deploy credentials (only needed for 'mise run deploy'):"
+# Names only: the values are never printed.
+for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN; do
+  if [[ -n "${!name:-}" ]]; then ok "$name is set"; else warn "$name is not set (see mise.local.toml.example)"; fi
+done
+
+echo ""
+if [[ "$errors" -gt 0 ]]; then
+  echo "❌ $errors blocking issue(s) found."
+  exit 1
+fi
+echo "✅ Environment healthy!"

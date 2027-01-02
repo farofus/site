@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Format shell scripts (shfmt -w, style from .editorconfig)"
+
+set -euo pipefail
+
+shell-files | xargs shfmt -l -w

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Shell static analysis (shellcheck)"
+
+set -euo pipefail
+
+shell-files | xargs shellcheck

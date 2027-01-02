@@ -9,8 +9,8 @@ exclusions=()
 
 # Keep the files that have an .example or .sample version
 while IFS= read -r file; do
-    target="${file%.*}"
-    exclusions+=("-e" "!$target")
+  target="${file%.*}"
+  exclusions+=("-e" "!$target")
 done < <(git ls-files | grep -E '\.(example|sample)$')
 
 git clean -fdX "${exclusions[@]}" .
@@ -22,4 +22,4 @@ echo "📌 Files kept:"
 echo "  • .example and .sample"
 echo ""
 echo "💡 To restore the environment:"
-echo "   pnpm install"
+echo "   mise run prepare"

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-#MISE description="Format code (prettier)"
+#MISE description="Format code (prettier, shfmt)"
 
 set -euo pipefail
 
 mise run lint:format:ts
+mise run lint:format:sh

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Run the full check without fixing (CI)"
+#MISE description="Run the full check without fixing (CI): format, static, types, secrets, audit"
 
 set -euo pipefail
 
@@ -8,6 +8,7 @@ echo "🔍 Running the full check (CI)..."
 mise run check:format
 mise run check:static
 mise run check:types
+mise run check:secrets
 mise run check:audit
 
 echo "✅ Check finished!"

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Check shell formatting (shfmt -d, style from .editorconfig)"
+
+set -euo pipefail
+
+shell-files | xargs shfmt -d

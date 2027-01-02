@@ -1,1 +1,4 @@
 pnpm-lock.yaml
+mise.lock
+# Skills are reconciled against the shared templates with `diff -u`: keep their wrapping.
+.agents/skills/

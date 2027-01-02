@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#MISE description="Prepare the environment: dependencies, executable tasks, git hooks and Astro types (idempotent)"
+
+set -euo pipefail
+
+cd "${MISE_PROJECT_ROOT:-$(git rev-parse --show-toplevel)}"
+
+echo "📦 Installing dependencies (pnpm)..."
+pnpm install
+
+echo "🔧 Ensuring +x on mise tasks, wrappers and agent hooks..."
+find .config/mise/tasks .config/bin .claude/hooks .codex/hooks -type f -exec chmod +x {} +
+
+if [[ -d .git ]]; then
+  echo "🪝 Installing git hooks (lefthook)..."
+  pnpm lefthook install
+fi
+
+echo "🚀 Generating Astro types (astro sync)..."
+pnpm astro sync
+
+# mise.local.toml is deliberately NOT created here: it only holds the deploy
+# credentials, which are written by farofus/sysadmin (see mise.local.toml.example).
+
+echo "✅ Environment prepared!"
+echo "💊 Run 'mise run doctor' to inspect it, then 'mise run dev'."

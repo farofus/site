@@ -1,0 +1,134 @@
+# Execpolicy (Starlark) — destructive command guardrails mirroring
+# .claude/settings.json, .antigravity/settings.json and
+# .agents/rules/002-no-destructive.md.
+
+READ_ONLY_GIT = ["status", "diff", "log", "show", "rev-parse", "symbolic-ref", "ls-files", "grep"]
+
+[
+    prefix_rule(
+        pattern = ["git", subcommand],
+        decision = "allow",
+        justification = "Read-only Git inspection.",
+    )
+    for subcommand in READ_ONLY_GIT
+]
+
+# --- Git -------------------------------------------------------------------
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "prompt",
+    justification = "Commits require an explicit user request.",
+)
+
+prefix_rule(
+    pattern = ["git", "commit", "--no-verify"],
+    decision = "forbidden",
+    justification = "Commits must run validation hooks.",
+)
+
+prefix_rule(
+    pattern = ["git", "commit", "--no-gpg-sign"],
+    decision = "forbidden",
+    justification = "Commits must preserve configured signing.",
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Pushes require explicit user request.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "--force"],
+    decision = "forbidden",
+    justification = "Force push rewrites remote history.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "-f"],
+    decision = "forbidden",
+    justification = "Force push rewrites remote history.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "--force-with-lease"],
+    decision = "forbidden",
+    justification = "Force push rewrites remote history.",
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Discards local work without recovery.",
+)
+
+prefix_rule(
+    pattern = ["git", "clean"],
+    decision = "forbidden",
+    justification = "Removes untracked files; `mise run clean` is for humans.",
+)
+
+# --- System ----------------------------------------------------------------
+
+prefix_rule(
+    pattern = ["rm", "-rf", "/"],
+    decision = "forbidden",
+    justification = "Blocked destructive command.",
+)
+
+prefix_rule(
+    pattern = ["rm", "-rf", ".git"],
+    decision = "forbidden",
+    justification = "Blocked destructive command.",
+)
+
+prefix_rule(
+    pattern = ["docker", "system", "prune"],
+    decision = "forbidden",
+    justification = "Blocked destructive command.",
+)
+
+# --- Production (Cloudflare) -------------------------------------------------
+
+[
+    prefix_rule(
+        pattern = command,
+        decision = "prompt",
+        justification = "Changes the production Worker behind farofus.com: only when the user asks.",
+    )
+    for command in [
+        ["mise", "run", "deploy"],
+        ["mr", "deploy"],
+        ["cf", "deploy"],
+        ["pnpm", "cf", "deploy"],
+        ["pnpm", "exec", "cf", "deploy"],
+        ["cf", "workers", "delete"],
+        ["pnpm", "cf", "workers", "delete"],
+        ["pnpm", "exec", "cf", "workers", "delete"],
+    ]
+]
+
+# --- Infrastructure as code (none in this repo; kept as a guard-rail) ---------
+
+prefix_rule(
+    pattern = ["tofu"],
+    decision = "prompt",
+    justification = "OpenTofu commands require supervision unless read-only.",
+)
+
+prefix_rule(
+    pattern = ["terraform"],
+    decision = "prompt",
+    justification = "Use OpenTofu; infrastructure changes require human approval.",
+)
+
+[
+    prefix_rule(
+        pattern = [tool, action],
+        decision = "forbidden",
+        justification = "Infrastructure apply/destroy requires human approval and supervision.",
+    )
+    for tool in ["tofu", "terraform"]
+    for action in ["apply", "destroy"]
+]

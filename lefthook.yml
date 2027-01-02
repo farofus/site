@@ -17,3 +17,15 @@ pre-commit:
       glob: '*.astro'
       run: mise exec -- pnpm astro check --minimum-severity warning
       fail_text: 'Astro check found errors'
+    gitleaks:
+      run: mise exec -- gitleaks git --staged --no-banner --redact --config .gitleaks.toml
+      fail_text: 'gitleaks detected secrets in staged files'
+
+commit-msg:
+  commands:
+    conventional:
+      run: |
+        grep -qE '^([^[:alnum:][:space:]]+ )?((feat|fix|refactor|style|chore|docs|test|perf|ci|security|deprecation)(\(.+\))?!?: .+|Initial commit$)' {1} || {
+          echo "✖ commit message must follow Conventional Commits (e.g. 'feat: ...' or '✨ feat: ...')"
+          exit 1
+        }

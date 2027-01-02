@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-#MISE description="Development server (local workerd) at http://localhost:3000"
+#MISE description="Bring the local environment up with Tilt (astro dev on local workerd, http://localhost:3000)"
 
 set -euo pipefail
 
-pnpm astro dev --port 3000
+exec tilt up "$@"
